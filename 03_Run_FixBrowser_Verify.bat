@@ -2,12 +2,13 @@
 setlocal
 title Ludashi / NearGaleStore Cleaner - Step 3 (Fix Browser & Verify)
 
-net session >nul 2>&1
+if "%~1"=="--elevated" goto :elevated
+reg query "HKU\S-1-5-19" >nul 2>&1
 if not errorlevel 1 goto :elevated
 
 echo Requesting Administrator privileges...
 set "_CLEANER_SELF=%~f0"
-powershell -NoProfile -Command "Start-Process -FilePath $env:_CLEANER_SELF -Verb RunAs"
+powershell -NoProfile -Command "Start-Process -FilePath $env:_CLEANER_SELF -ArgumentList '--elevated' -Verb RunAs"
 exit /b
 
 :elevated
