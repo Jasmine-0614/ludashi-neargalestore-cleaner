@@ -1,0 +1,13 @@
+# Prevent accidentally committing binary malware samples or local execution logs
+*.exe
+*.dll
+*.sys
+*.tpi
+*.bin
+*.7z
+*.zip
+*.dat
+*.log
+.DS_Store
+Thumbs.db
+LudashiCleaner_FoundPaths.json
