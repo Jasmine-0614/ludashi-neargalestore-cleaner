@@ -196,7 +196,7 @@ Get-ChildItem -Path $svcRoot -ErrorAction SilentlyContinue | ForEach-Object {
         $isHit = $true; $reason = "Display/Desc=$disp / $desc"
     } elseif ($svcName -in @("GHallProtect", "GHallProtectWin7")) {
         $isHit = $true; $reason = "Known driver service name"
-    } elseif ($cleanLudashi -and ($imgPath -match "\\Ludashi\\|ComputerZ|LdsLite" -or $svcDll -match "\\Ludashi\\|LdsSvc")) {
+    } elseif ($cleanLudashi -and ($imgPath -match '\\Ludashi\\|ComputerZ|LdsLite' -or $svcDll -match '\\Ludashi\\|LdsSvc')) {
         $isHit = $true; $reason = "Ludashi service ($imgPath $svcDll)"
     }
 
@@ -317,7 +317,7 @@ if (Test-Path $stateFile) {
     try {
         $st = Get-Content -Path $stateFile -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($d in $st.DiscoveredDirs) {
-            if ($d -and ($cleanLudashi -or ($d -notmatch "\\(Ludashi|LdsLite)(\\|$)"))) {
+            if ($d -and ($cleanLudashi -or ($d -notmatch '\\(Ludashi|LdsLite)(\\|$)'))) {
                 [void]$dirsToDelete.Add($d)
             }
         }
@@ -342,7 +342,7 @@ foreach ($name in $regTargetNames) {
 }
 
 # Probe well-known directories
-$baseDirs = @("${env:ProgramFiles(x86)}", "$env:ProgramFiles", "$env:APPDATA", "$env:LOCALAPPDATA", "$env:ProgramData") | Where-Object { $_ -and (Test-Path $_) }
+$baseDirs = @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $env:APPDATA, $env:LOCALAPPDATA, $env:ProgramData) | Where-Object { $_ -and (Test-Path $_) }
 $folderNames = @("NearGaleStore", "NStore", "Deep Uninstaller", "CReduce", "AIOffice", "littlemark", "TabFlow", "ProZip", "WinClean", "WinBoost", "SuperClip")
 if ($cleanLudashi) { $folderNames += @("Ludashi", "LdsLite") }
 
